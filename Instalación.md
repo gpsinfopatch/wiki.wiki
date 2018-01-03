@@ -32,6 +32,11 @@ Y ahora nos disponemos a instalar el toolchain propiamente con:
 
 `~$ sudo apt-get install gcc-arm-embedded`
 
+Uno de los programas que necesitaremos tambien instalados el Android Studio esto para el desarrollo de la aplicación.
+Podemos descargarle en este link: [https://developer.android.com/studio/index.html](https://developer.android.com/studio/index.html).
+
+Realizar tambien la descarga he instalacion del SDK de nordic esto es para el control del bluetooth low energy del modulo de NRF5248 version 14.0.0 en el siguiente link: [https://www.nordicsemi.com/eng/Products/Bluetooth-low-energy/nRF52832/nRF5-SDK-zip](https://www.nordicsemi.com/eng/Products/Bluetooth-low-energy/nRF52832/nRF5-SDK-zip).
+
 **Consideraciones:**
 Los tiempos de espera en todo este proceso pueden variar dependiendo de la conexión que se tenga disponible en ese momento.
 
