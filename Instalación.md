@@ -2,7 +2,7 @@ Al momento de trabajar con la tarjeta principal de GPS info patch en modo desarr
 
 En primera comenzamos realizado un clon del repositorio del proyecto de GPS Info Patch, para utilizaremos los siguientes comandos: 
 
-`~$ git clone [elance del repositorio]`
+`~$ git clone [enlace del repositorio]`
 
 *como esta es una guia para desarrolladores de GPS Info Patch ellos sabran tomar el enlance de su cuenta, luego de haberles entregado acceso.
 
