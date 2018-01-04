@@ -21,6 +21,7 @@ Hasta este punto tendremos en el `home` nuestro repositorio pero como la rama `m
 `~$ git checkout develoment`
 
 Si todo a marchado bien entonces tendras que tener algo similar a esto dentro de tu carpeta:
+
 ![](https://raw.githubusercontent.com/gpsinfopatch/wiki/master/GPSinfoPatch/img/DirectorioDevelopment.png)
 
 Para trabajar con la tarjeta principal GPS Info Patch tambien necesitaremos verificar tener previamente instalados las siguiente librerias y software:
