@@ -1,0 +1,72 @@
+Al momento de trabajar con la tarjeta principal de GPS info patch en modo desarrollador o development habra que preparar nuestro computador con cierta paqueteria y una que otra configuración asi que tendremos que abrir la terminal y prepararno a digitar o copiar y pegar como mejor te venga hacerlo en ella. Desde ya avisamos que todo el proceso lo tenemos unicamente documentado para que trabaje con el sistema operativo GNU/Linux en esta ocasión las capturas que veras son de la distribución Linux Mint 18.3 (Sylvia) esto no quiere decir que no puedas trabajarlo en otras distribuciones solo que te tocara realizarlo un tanto diferente.
+
+Antes creo que sera bueno recomendarte realices todo este proceso en la carpeta home de tu computador asignado.
+
+En primera si no tenemos instalado GIT habra que instalarlo, con:
+
+`~$ sudo apt-get install git`
+
+Ya con ello, comenzamos realizado un clon del repositorio del proyecto de GPS Info Patch  para utilizaremos el siguiente comando: 
+
+`~$ git clone [enlace del repositorio]`
+
+_Como esta es una guia para personas desarrolladoras de GPS Info Patch ellos sabran tomar el enlance de su cuenta asignada, luego de haberles entregado acceso._
+
+Ahora nos cambiaremos de directorio con:
+
+`~$ cd gpsinfopatch/`
+
+Hasta este punto tendremos en el `home` nuestro repositorio pero como la rama `master`, para desarrollo necesitamos realizar `checkout` hacia la rama en `development`, de la siguiente forma:
+
+`~$ git checkout develoment`
+
+Si todo a marchado bien entonces tendras que tener algo similar a esto dentro de tu carpeta:
+**DirectorioDevelopment.png**
+
+Para trabajar con la tarjeta principal GPS Info Patch tambien necesitaremos verificar tener previamente instalados las siguiente librerias y software:
+
+### PHP.
+Para instalar hacemos uso del siguiente comando:
+
+`~$ sudo apt-get install php`
+
+### Toolchaing de GCC para ARM.
+Para su instalación tendremos que descargar el toolchain de GCC para ARM del siguiente link: [https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads/6-2017-q2-update](https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads/6-2017-q2-update)
+**GNU Arm Embedded Toolchain.png**
+
+Dicha carpeta vamos a descomprimir en el home, de ella tendremos dos nuevos directorios pero eso esta bien.
+
+### Software de J-Link
+Para el control y programación de la tarjeta tambien necesitaremos la instalación del software de J-Link, podemos realizar la descarga de la paqueteria según la arquitectura del sistema operativo en nuestro caso tocaria el .ded para 64-bits la selección y descarga la realizas en el siguiente link: [https://www.segger.com/downloads/jlink/#J-LinkSoftwareAndDocumentationPack](https://www.segger.com/downloads/jlink/#J-LinkSoftwareAndDocumentationPack).
+**SEGGER J-Link.png**
+
+### SDK  de Nordic
+Procedemos con la descarga e instalacion de la SDK de Nordic esto es para el control propiamente del bluetooth low energy del modulo que es de la serie NRF5248, en el momento que se realizo el sistema se estaba haciendo uso de la version 14.0.0 su descarga la puedes realizar en el siguiente link: [https://www.nordicsemi.com/eng/Products/Bluetooth-low-energy/nRF52832/nRF5-SDK-zip](https://www.nordicsemi.com/eng/Products/Bluetooth-low-energy/nRF52832/nRF5-SDK-zip).
+
+En este punto el .zip que descargues tendras que descromprimirlo en dentro del directorio `Vendor` que esta ubicado en dentro del directorio del repositorio de `gpsinfopatch` la direccion de este directorio en este caso es `/home/gpsinfo/gpsinfopatch/Vendor`, luego de descomprimir no olvides de borrar el .zip para mantener limpio el proceso.
+**DirectorioVendor.png**
+
+### Modificacion en .bashrc
+Y aun esta no es un instalación propiamente tendremos que irnos al home y poner visibles los archivos ocultos, abrir el archivo .bashrc y al final del archivo escribir y guardar la siguiente linea:
+
+`PATH=$PATH:/home/gpsinfo/gcc-arm-none-eabi-6-2017-q2-update/bin`
+
+Si todo va bien podemos comprobar que trabaja sin problemas estan dentro del repositorio de `/gpsinfopatch` en terminal y hacer uso de la siguiente serie de comandos:
+
+~$ echo $PATH
+
+~$ arm-none-eabi-gdb
+
+Donde tendremos que visualizar algo similar a esto, de ser asi podemos digitar el comando `quit` y seguir con los siguientes procesos:
+**PATHgdb.png**
+
+### Android Studio
+Uno de los programas que necesitaremos tambien instalados el Android Studio esto para el desarrollo de la aplicación.
+Podemos descargarle en este link: [https://developer.android.com/studio/index.html](https://developer.android.com/studio/index.html).
+
+**Consideraciones:**
+Los tiempos de espera en todo este proceso pueden variar dependiendo de la conexión que se tenga disponible en ese momento.
+
+Estamos realizando todo el proceso de documentación utilizando el sistema operativo GNU/Linux en la distribución Linux Mint 1.8.3 Sylvia.
+
+
