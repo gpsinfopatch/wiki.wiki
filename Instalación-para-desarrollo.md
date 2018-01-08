@@ -31,24 +31,28 @@ Para instalar hacemos uso del siguiente comando:
 
 `~$ sudo apt-get install php`
 
-### Toolchaing de GCC para ARM.
-Para su instalación tendremos que descargar el toolchain de GCC para ARM del siguiente link: [https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads/6-2017-q2-update](https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads/6-2017-q2-update)
-
-![](https://raw.githubusercontent.com/gpsinfopatch/wiki/master/GPSinfoPatch/img/GNU%20Arm%20Embedded%20Toolchain.png)
-
-Dicha carpeta vamos a descomprimir en el home, de ella tendremos dos nuevos directorios pero eso esta bien.
-
 ### Software de J-Link
 Para el control y programación de la tarjeta tambien necesitaremos la instalación del software de J-Link, podemos realizar la descarga de la paqueteria según la arquitectura del sistema operativo en nuestro caso tocaria el .ded para 64-bits la selección y descarga la realizas en el siguiente link: [https://www.segger.com/downloads/jlink/#J-LinkSoftwareAndDocumentationPack](https://www.segger.com/downloads/jlink/#J-LinkSoftwareAndDocumentationPack).
 
 ![](https://raw.githubusercontent.com/gpsinfopatch/wiki/master/GPSinfoPatch/img/SEGGER%20J-Link.png)
 
 ### SDK  de Nordic
-Procedemos con la descarga e instalacion de la SDK de Nordic esto es para el control propiamente del bluetooth low energy del modulo que es de la serie NRF5248, en el momento que se realizo el sistema se estaba haciendo uso de la version 14.0.0 su descarga la puedes realizar en el siguiente link: [https://www.nordicsemi.com/eng/Products/Bluetooth-low-energy/nRF52832/nRF5-SDK-zip](https://www.nordicsemi.com/eng/Products/Bluetooth-low-energy/nRF52832/nRF5-SDK-zip).
+Procedemos con la descarga e instalacion de la SDK de Nordic esto es para el control propiamente del bluetooth low energy del modulo que es de la serie NRF5248, en el momento que se realizo el sistema se estaba haciendo uso de la version 14.2.0 su descarga la puedes realizar en el siguiente link: [https://www.nordicsemi.com/eng/Products/Bluetooth-low-energy/nRF52832/nRF5-SDK-zip](https://www.nordicsemi.com/eng/Products/Bluetooth-low-energy/nRF52832/nRF5-SDK-zip).
 
 En este punto el .zip que descargues tendras que descromprimirlo en dentro del directorio `Vendor` que esta ubicado en dentro del directorio del repositorio de `gpsinfopatch` la direccion de este directorio en este caso es `/home/gpsinfo/gpsinfopatch/Vendor`, luego de descomprimir no olvides de borrar el .zip para mantener limpio el proceso.
 
 ![](https://raw.githubusercontent.com/gpsinfopatch/wiki/master/GPSinfoPatch/img/DirectorioVendor.png)
+
+Si tratas de compilar en datacapture_sd/ con make te dara el siguiente error:
+**ConfigurarMakefilePosix1.png**
+
+Si esto sucede es muy sencillo solucionarlo, solo busca el directorio donde se descomprimio el archivo .zip del toolchain de ggc para arm ingresa al directorio de `/gcc-arm-none-eabi-6-2017-q2-update` ingresa a la carpeta bin y entonces copia y pega la dirección de `/bin` en el archivo `Makefile.posix` que encontras en `/gpsinfopatch/Vendor/nRF5_SDK_14.2.0_17b948a/components/toolchain/gcc` en este caso el archivo lo hemos abierto con vim:  
+**ConfigurarMakefilePosix2.png** 
+
+En la primera linea donde lees GNU_INSTALL_ROOT := luego de esto tendras que pegar la dirección donde se descomprimio 
+
+
+Para este punto sera necesario ir a la carpeta 
 
 ### Modificacion en .bashrc
 Y aun esta no es un instalación propiamente tendremos que irnos al home y poner visibles los archivos ocultos, abrir el archivo .bashrc y al final del archivo escribir y guardar la siguiente linea:
