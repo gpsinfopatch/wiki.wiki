@@ -1,38 +1,39 @@
-Al momento de trabajar con la tarjeta principal de GPS info patch en modo desarrollador o development habra que preparar nuestro computador con cierta paqueteria y una que otra configuración asi que tendremos que abrir la terminal y prepararno a digitar o copiar y pegar como mejor te venga hacerlo en ella. Desde ya avisamos que todo el proceso lo tenemos unicamente documentado para que trabaje con el sistema operativo GNU/Linux en esta ocasión las capturas que veras son de la distribución Linux Mint 18.3 (Sylvia) esto no quiere decir que no puedas trabajarlo en otras distribuciones solo que te tocara realizarlo un tanto diferente.
+Al momento de trabajar con la tarjeta principal de GPS info patch en modo desarrollador o development habra que preparar nuestro computador con cierta paqueteria y una que otra configuración asi que tendremos que abrir la terminal y prepararnos a digitar o copiar y pegar como mejor te venga hacerlo en ella. Desde ya avisamos que todo el proceso lo tenemos unicamente documentado para que trabaje con el sistema operativo GNU/Linux en esta ocasión las capturas que veras son de la distribución Linux Mint esto no quiere decir que no puedas trabajarlo en otras distribuciones como es el caso del desarrollo principal que se esta llevando acabo en Slackware. Te aconsejamos realizar todo el proceso en la carpeta home que una forma de ir sincronizados con esta documentación.
 
-Antes creo que sera bueno recomendarte realices todo este proceso en la carpeta home de tu computador asignado.
-
+### Instalado el repositorio con GIT.
 En primera si no tenemos instalado GIT habra que instalarlo, con:
 
 `~$ sudo apt-get install git`
 
-Ya con ello, comenzamos realizado un clon del repositorio del proyecto de GPS Info Patch  para utilizaremos el siguiente comando: 
+Ya con ello, comenzamos realizado un clon del repositorio del proyecto de GPS Info Patch, haremos uso del siguiente comando: 
 
 `~$ git clone [enlace del repositorio]`
 
 _Como esta es una guia para personas desarrolladoras de GPS Info Patch ellos sabran tomar el enlance de su cuenta asignada, luego de haberles entregado acceso._
 
-Ahora nos cambiaremos de directorio con:
+Una vez clonado el repositorio nos cambiaremos al directorio del repositorio 
 
 `~$ cd gpsinfopatch/`
 
-Hasta este punto tendremos en el `home` nuestro repositorio pero como la rama `master`, para desarrollo necesitamos realizar `checkout` hacia la rama en `development`, de la siguiente forma:
+El repositorio en este momento se encuentra en la rama `master`, para desarrollo necesitamos realizar `checkout` hacia la rama en `development`, de la siguiente forma:
 
-`~$ git checkout develoment`
+`~$ git checkout development`
 
 Si todo a marchado bien entonces tendras que tener algo similar a esto dentro de tu carpeta:
 
 ![](https://raw.githubusercontent.com/gpsinfopatch/wiki/master/GPSinfoPatch/img/DirectorioDevelopment.png)
-
-Para trabajar con la tarjeta principal GPS Info Patch tambien necesitaremos verificar tener previamente instalados las siguiente librerias y software:
 
 ### PHP.
 Para instalar hacemos uso del siguiente comando:
 
 `~$ sudo apt-get install php`
 
+La versión que tenemos que instalar es la `7.0.22` puedes verificar la versión de php intalada en terminal digitando `~$ php -v`
+
+![](https://raw.githubusercontent.com/gpsinfopatch/wiki/master/GPSinfoPatch/img/PHPversion.png)
+
 ### Software de J-Link
-Para el control y programación de la tarjeta tambien necesitaremos la instalación del software de J-Link, podemos realizar la descarga de la paqueteria según la arquitectura del sistema operativo en nuestro caso tocaria el .ded para 64-bits la selección y descarga la realizas en el siguiente link: [https://www.segger.com/downloads/jlink/#J-LinkSoftwareAndDocumentationPack](https://www.segger.com/downloads/jlink/#J-LinkSoftwareAndDocumentationPack).
+Para el control y programación de la tarjeta tambien necesitaremos la instalación del software de J-Link, podemos realizar la descarga de la paqueteria según la arquitectura del sistema operativo en nuestro caso tocaria el `.ded` para `64-bits` la selección y descarga la realizas en el siguiente link: [https://www.segger.com/downloads/jlink/#J-LinkSoftwareAndDocumentationPack](https://www.segger.com/downloads/jlink/#J-LinkSoftwareAndDocumentationPack), luego de ello instalas realizando doble clic sobre el archivo en el caso de linux mint.
 
 ![](https://raw.githubusercontent.com/gpsinfopatch/wiki/master/GPSinfoPatch/img/SEGGER%20J-Link.png)
 
@@ -41,34 +42,34 @@ Para su instalación tendremos que descargar el toolchain de GCC para ARM del si
 
 ![](https://raw.githubusercontent.com/gpsinfopatch/wiki/master/GPSinfoPatch/img/GNU%20Arm%20Embedded%20Toolchain.png)
 
-Dicha carpeta vamos a descomprimir en el home, de ella tendremos dos nuevos directorios pero eso esta bien.
+Dicha carpeta vamos a descomprimirla en el `/home` y obtendremos el directorio `/gcc-arm-none-eabi-6-2017-q2-update`.
 
 ### SDK  de Nordic
-Procedemos con la descarga e instalacion de la SDK de Nordic esto es para el control propiamente del bluetooth low energy del modulo que es de la serie NRF5248, en el momento que se realizo el sistema se estaba haciendo uso de la version 14.2.0 su descarga la puedes realizar en el siguiente link: [https://www.nordicsemi.com/eng/Products/Bluetooth-low-energy/nRF52832/nRF5-SDK-zip](https://www.nordicsemi.com/eng/Products/Bluetooth-low-energy/nRF52832/nRF5-SDK-zip).
+Procedemos ahora con la descarga e instalacion de la SDK de Nordic esto es para el control propiamente del bluetooth low energy del modulo que es de la serie **NRF5248**, en el momento que se realizo el sistema se estaba haciendo uso de la version 14.2.0 su descarga la puedes realizar en el siguiente link: [https://www.nordicsemi.com/eng/Products/Bluetooth-low-energy/nRF52832/nRF5-SDK-zip](https://www.nordicsemi.com/eng/Products/Bluetooth-low-energy/nRF52832/nRF5-SDK-zip).
 
-En este punto el .zip que descargues tendras que descromprimirlo en dentro del directorio `Vendor` que esta ubicado en dentro del directorio del repositorio de `gpsinfopatch` la direccion de este directorio en este caso es `/home/gpsinfo/gpsinfopatch/Vendor`, luego de descomprimir no olvides de borrar el .zip para mantener limpio el proceso.
+En este punto archivo de extención _.zip_ que descargues tendras que descromprimirlo dentro del directorio `/Vendor` que esta ubicado en dentro del directorio del repositorio de `/gpsinfopatch` la direccion de este directorio deberia ser similar a `/home/gpsinfo/gpsinfopatch/Vendor`, luego de descomprimir no olvides de borrar el archivo con extensión _.zip_ para mantener limpio el proceso.
 
 ![](https://raw.githubusercontent.com/gpsinfopatch/wiki/master/GPSinfoPatch/img/DirectorioVendor.png)
 
 ### Modificar el archivo Makefile.posix
-Luego de esto habra que ir a la carpeta de gcc en el toolchain en una dirección similar a esta `/gpsinfopatch/Vendor/nRF5_SDK_14.2.0_17b948a/components/toolchain/gcc` todo dependera del directorio en el que estes trabajando cada cosa, cuando ya tengas ubicado el archivo `Makefile.posix` tendras que abrir con el editor de tu preferencia en este caso estamos trabajando con vim:
+Luego de esto habra que ir a la carpeta de gcc en el toolchain en una dirección similar a esta `/gpsinfopatch/Vendor/nRF5_SDK_14.2.0_17b948a/components/toolchain/gcc` todo dependera del directorio en el que estes trabajando cada cosa, cuando ya tengas ubicado el archivo `Makefile.posix` tendras que abrir con el editor de texto de tu preferencia en este caso estamos trabajando con vim:
 
 ![](https://raw.githubusercontent.com/gpsinfopatch/wiki/master/GPSinfoPatch/img/ConfigurarMakefilePosix2.png)
 
-Ahora, tendras que ir en tu navegador de directorios hacia donde se descomprimio anteriormente el archivo .zip del toolchaing de GCC para ARM ingresas al directorio de `/gcc-arm-none-eabi-6-2017-q2-update` ingresa a la carpeta bin y entonces copia y pega la dirección de `/bin` en el archivo `Makefile.posix` en la primera linea donde lees `GNU_INSTALL_ROOT :=` exactamente un espacio despues, es importante que no olvide completar la linea de la dirección con una pleca (`/`), ya solo resta que guardes los cambios al archivo en el caso de vim le das a la tecla escape (`esc`) y escribe `:wq` y le das enter. 
+Ahora, tendras que ir a tu navegador de directorios hacia donde se descomprimio anteriormente el archivo de extensión  _.zip_ del **toolchaing de GCC para ARM** e ingresas al directorio de `/gcc-arm-none-eabi-6-2017-q2-update` una vez ahi te ubicas dentro de la carpeta `/bin` y entonces copias y pegas la dirección de `/bin` en el archivo `Makefile.posix` en la primera linea donde lees `GNU_INSTALL_ROOT :=` como usamos vim haremos apretamos `i` para que nos deje insetr la  dirección exactamente un espacio despues, es importante que no olvides completar la linea de la dirección con una pleca (`/`), ya solo resta que guardes los cambios del archivo en el caso de vim le das a la tecla escape (`esc`) y escribe `:wq` y le das enter. 
 
-### Modificacion en .bashrc
-Y aun esta no es un instalación propiamente tendremos que irnos al home y poner visibles los archivos ocultos, abrir el archivo .bashrc y al final del archivo escribir y guardar la siguiente linea:
+### Modificación en .bashrc
+Tambie tendremos que irnos al home y poner visibles los archivos ocultos, abrir con el editor de texto de tu preferencia el archivo `.bashrc` y al final del archivo escribir o pegar y guardar la siguiente linea:
 
 `PATH=$PATH:/home/gpsinfo/gcc-arm-none-eabi-6-2017-q2-update/bin`
 
-Si todo va bien podemos comprobar que trabaja sin problemas estan dentro del repositorio de `/gpsinfopatch` en terminal y hacer uso de la siguiente serie de comandos:
+Si todo va bien podemos comprobar que esta modificación trabaja sin problemas estan dentro del repositorio de `/gpsinfopatch` en terminal y hacer uso de la siguiente serie de comandos:
 
 `~$ echo $PATH`
 
 `~$ arm-none-eabi-gdb`
 
-Donde tendremos que visualizar algo similar a esto, de ser asi podemos digitar el comando `quit` y seguir con los siguientes procesos:
+Donde tendremos que visualizar algo similar a lo que ves en la imagen a continuación, de ser asi podemos digitar el comando `quit` y seguir con los siguientes procesos:
 
 ![](https://raw.githubusercontent.com/gpsinfopatch/wiki/master/GPSinfoPatch/img/PATHgdb.png)
 
