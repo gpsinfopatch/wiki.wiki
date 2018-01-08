@@ -36,6 +36,13 @@ Para el control y programación de la tarjeta tambien necesitaremos la instalaci
 
 ![](https://raw.githubusercontent.com/gpsinfopatch/wiki/master/GPSinfoPatch/img/SEGGER%20J-Link.png)
 
+### Toolchaing de GCC para ARM.
+Para su instalación tendremos que descargar el toolchain de GCC para ARM del siguiente link: [https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads/6-2017-q2-update](https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads/6-2017-q2-update)
+
+![](https://raw.githubusercontent.com/gpsinfopatch/wiki/master/GPSinfoPatch/img/GNU%20Arm%20Embedded%20Toolchain.png)
+
+Dicha carpeta vamos a descomprimir en el home, de ella tendremos dos nuevos directorios pero eso esta bien.
+
 ### SDK  de Nordic
 Procedemos con la descarga e instalacion de la SDK de Nordic esto es para el control propiamente del bluetooth low energy del modulo que es de la serie NRF5248, en el momento que se realizo el sistema se estaba haciendo uso de la version 14.2.0 su descarga la puedes realizar en el siguiente link: [https://www.nordicsemi.com/eng/Products/Bluetooth-low-energy/nRF52832/nRF5-SDK-zip](https://www.nordicsemi.com/eng/Products/Bluetooth-low-energy/nRF52832/nRF5-SDK-zip).
 
@@ -43,16 +50,11 @@ En este punto el .zip que descargues tendras que descromprimirlo en dentro del d
 
 ![](https://raw.githubusercontent.com/gpsinfopatch/wiki/master/GPSinfoPatch/img/DirectorioVendor.png)
 
-Si tratas de compilar en datacapture_sd/ con make te dara el siguiente error:
-**ConfigurarMakefilePosix1.png**
+### Modificar el archivo Makefile.posix
+Luego de esto habra que ir a la carpeta de gcc en el toolchain en una dirección similar a esta `/gpsinfopatch/Vendor/nRF5_SDK_14.2.0_17b948a/components/toolchain/gcc` todo dependera del directorio en el que estes trabajando cada cosa, cuando ya tengas ubicado el archivo `Makefile.posix` tendras que abrir con el editor de tu preferencia en este caso estamos trabajando con vim:
+![](https://raw.githubusercontent.com/gpsinfopatch/wiki/master/GPSinfoPatch/img/ConfigurarMakefilePosix2.png)
 
-Si esto sucede es muy sencillo solucionarlo, solo busca el directorio donde se descomprimio el archivo .zip del toolchain de ggc para arm ingresa al directorio de `/gcc-arm-none-eabi-6-2017-q2-update` ingresa a la carpeta bin y entonces copia y pega la dirección de `/bin` en el archivo `Makefile.posix` que encontras en `/gpsinfopatch/Vendor/nRF5_SDK_14.2.0_17b948a/components/toolchain/gcc` en este caso el archivo lo hemos abierto con vim:  
-**ConfigurarMakefilePosix2.png** 
-
-En la primera linea donde lees GNU_INSTALL_ROOT := luego de esto tendras que pegar la dirección donde se descomprimio 
-
-
-Para este punto sera necesario ir a la carpeta 
+Ahora, tendras que ir en tu navegador de directorios hacia donde se descomprimio anteriormente el archivo .zip del toolchaing de GCC para ARM ingresas al directorio de `/gcc-arm-none-eabi-6-2017-q2-update` ingresa a la carpeta bin y entonces copia y pega la dirección de `/bin` en el archivo `Makefile.posix` en la primera linea donde lees GNU_INSTALL_ROOT := exactamente un espacio despues, es importante que no olvide completar la linea de la dirección con una pleca (`/`), ya solo resta que guardes los cambios al archivo en el caso de vim le das a la tecla escape (`esc`) y escribe `:wq` y le das enter. 
 
 ### Modificacion en .bashrc
 Y aun esta no es un instalación propiamente tendremos que irnos al home y poner visibles los archivos ocultos, abrir el archivo .bashrc y al final del archivo escribir y guardar la siguiente linea:
@@ -76,6 +78,6 @@ Podemos descargarle en este link: [https://developer.android.com/studio/index.ht
 **Consideraciones:**
 Los tiempos de espera en todo este proceso pueden variar dependiendo de la conexión que se tenga disponible en ese momento.
 
-Estamos realizando todo el proceso de documentación utilizando el sistema operativo GNU/Linux en la distribución Linux Mint 1.8.3 Sylvia.
+Estamos realizando todo el proceso de documentación utilizando el sistema operativo GNU/Linux en la distribución Linux Mint, aún asi el desarrollo principal se ha estado llevando acabo en la distribución de Slackware.
 
 
