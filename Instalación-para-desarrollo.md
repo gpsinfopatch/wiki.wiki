@@ -52,9 +52,10 @@ En este punto el .zip que descargues tendras que descromprimirlo en dentro del d
 
 ### Modificar el archivo Makefile.posix
 Luego de esto habra que ir a la carpeta de gcc en el toolchain en una dirección similar a esta `/gpsinfopatch/Vendor/nRF5_SDK_14.2.0_17b948a/components/toolchain/gcc` todo dependera del directorio en el que estes trabajando cada cosa, cuando ya tengas ubicado el archivo `Makefile.posix` tendras que abrir con el editor de tu preferencia en este caso estamos trabajando con vim:
+
 ![](https://raw.githubusercontent.com/gpsinfopatch/wiki/master/GPSinfoPatch/img/ConfigurarMakefilePosix2.png)
 
-Ahora, tendras que ir en tu navegador de directorios hacia donde se descomprimio anteriormente el archivo .zip del toolchaing de GCC para ARM ingresas al directorio de `/gcc-arm-none-eabi-6-2017-q2-update` ingresa a la carpeta bin y entonces copia y pega la dirección de `/bin` en el archivo `Makefile.posix` en la primera linea donde lees GNU_INSTALL_ROOT := exactamente un espacio despues, es importante que no olvide completar la linea de la dirección con una pleca (`/`), ya solo resta que guardes los cambios al archivo en el caso de vim le das a la tecla escape (`esc`) y escribe `:wq` y le das enter. 
+Ahora, tendras que ir en tu navegador de directorios hacia donde se descomprimio anteriormente el archivo .zip del toolchaing de GCC para ARM ingresas al directorio de `/gcc-arm-none-eabi-6-2017-q2-update` ingresa a la carpeta bin y entonces copia y pega la dirección de `/bin` en el archivo `Makefile.posix` en la primera linea donde lees `GNU_INSTALL_ROOT :=` exactamente un espacio despues, es importante que no olvide completar la linea de la dirección con una pleca (`/`), ya solo resta que guardes los cambios al archivo en el caso de vim le das a la tecla escape (`esc`) y escribe `:wq` y le das enter. 
 
 ### Modificacion en .bashrc
 Y aun esta no es un instalación propiamente tendremos que irnos al home y poner visibles los archivos ocultos, abrir el archivo .bashrc y al final del archivo escribir y guardar la siguiente linea:
@@ -63,9 +64,9 @@ Y aun esta no es un instalación propiamente tendremos que irnos al home y poner
 
 Si todo va bien podemos comprobar que trabaja sin problemas estan dentro del repositorio de `/gpsinfopatch` en terminal y hacer uso de la siguiente serie de comandos:
 
-~$ echo $PATH
+`~$ echo $PATH`
 
-~$ arm-none-eabi-gdb
+`~$ arm-none-eabi-gdb`
 
 Donde tendremos que visualizar algo similar a esto, de ser asi podemos digitar el comando `quit` y seguir con los siguientes procesos:
 
