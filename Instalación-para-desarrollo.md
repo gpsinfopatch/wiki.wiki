@@ -73,6 +73,27 @@ Donde tendremos que visualizar algo similar a lo que ves en la imagen a continua
 
 ![](https://raw.githubusercontent.com/gpsinfopatch/wiki/master/GPSinfoPatch/img/PATHgdb.png)
 
+### Compilando el Makefile en datacapture_sd
+Para realizar esta compilación tendras que irte al directorio de /datacapture_sd esto en terminal deberia estar dentro del repositorio de /gpsinfopatch y la dirección deberia ser /gpsinfopatch/src/datacapture_sd una vez que estes en la carpeta vamos a ejecutar el siguiente comando make. 
+
+![](https://raw.githubusercontent.com/gpsinfopatch/wiki/master/GPSinfoPatch/img/make.png)
+
+Si haz realizado todas las configuraciones de forma adecuada tendras que comenzar a ver trabajar el proceso de compilado del Makefile, tomara algunos minutos pero no demasiados. Te dejamos una captura del incio y del final de los mensajes de compilación para que te des una idea de que todo a salido bien.
+ 
+![](https://raw.githubusercontent.com/gpsinfopatch/wiki/master/GPSinfoPatch/img/makeCompilando1.png)
+
+[...]
+
+![](https://raw.githubusercontent.com/gpsinfopatch/wiki/master/GPSinfoPatch/img/makeCompilando2.png)
+
+Puede ser que si haz estado compilando el makefile con anterioridad la terminal te entregue el siguiente error: 
+
+![](https://raw.githubusercontent.com/gpsinfopatch/wiki/master/GPSinfoPatch/img/makeClean1.png)
+
+Si esto llega a suceder basta con ejecutar el comando make clean en la terminal y entonces vuelves a tratr de ejecutar make y veras como inicia a compilar: 
+
+![](https://raw.githubusercontent.com/gpsinfopatch/wiki/master/GPSinfoPatch/img/makeClean2.png)
+
 ### Android Studio
 Uno de los programas que necesitaremos tambien instalados el Android Studio esto para el desarrollo de la aplicación.
 Podemos descargarle en este link: [https://developer.android.com/studio/index.html](https://developer.android.com/studio/index.html).
