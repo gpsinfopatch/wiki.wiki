@@ -20,7 +20,7 @@ Los pasos a seguir que describiremos solo podras realizarlo si tienes instalado 
 
 Los comandos ingresables en la terminal que tiene levantado `make run_gdb` son:
 
-*load:
+* load:
 * continue:
 * monitor reset:
 * ctrl+c:
