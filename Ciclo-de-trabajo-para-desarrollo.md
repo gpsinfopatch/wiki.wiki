@@ -20,12 +20,12 @@ Los pasos a seguir que describiremos solo podras realizarlo si tienes instalado 
 
 Los comandos ingresables en la terminal que tiene levantado `make run_gdb` son:
 
-*** load:**
-*** continue:**
-*** monitor reset:**
-*** ctrl+c:**
-*** quit o ctrl+d:**
-*** make:** 
+*load:
+* continue:
+* monitor reset:
+* ctrl+c:
+* quit o ctrl+d:
+* make:
 
 Para reprogramar las tarjetas GPS lleva una serie de pasos para poder visualizar e interactuar con los registro que guarda en memoria, estando en `make run_gdb` tendremos que realizar en el orden que se presenta a continuación y por cada modificación que deseeamos habra que reiniciar por lo mismo le nombramos ciclo de trabajo:
 
